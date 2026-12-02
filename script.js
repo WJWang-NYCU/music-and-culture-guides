@@ -81,6 +81,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-portrait.png" alt="貝多芬水彩畫像"></figure>');
 
   const maps = document.querySelectorAll('.m3-map');
+  maps[1]?.setAttribute('preserveAspectRatio', 'none');
   const addMapHotspots = (map, places) => places.forEach(([id, label, x, y, kit]) => map.insertAdjacentHTML('beforeend', `<a class="map-hotspot${kit ? ' kit-hotspot' : ''}" href="#${id}" aria-label="前往${label}活動介紹"><title>${label}：前往活動介紹</title><circle cx="${x}" cy="${y}" r="10"/></a>`));
   const hideOldMapMarkers = (map, positions) => positions.forEach(([x, y]) => map.insertAdjacentHTML('beforeend', `<circle class="map-marker-mask" cx="${x}" cy="${y}" r="15" aria-hidden="true"/>`));
   if (maps[0] && !maps[0].querySelector('.map-hotspot')) addMapHotspots(maps[0], [
@@ -128,6 +129,21 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   kitVenues.forEach(([card, name, image, source, map]) => {
     if (card && !card.nextElementSibling?.classList.contains('m3-kit-venue')) card.insertAdjacentHTML('afterend', `<figure class="m3-kit-venue"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><strong>${name}</strong><span>場館照片與活動資訊；地圖開啟後可用右下角的街景人偶進入 Street View。</span><span class="m3-kit-venue-links"><a href="${source}" target="_blank" rel="noreferrer">英文活動／場館資訊 ↗</a><a href="${map}" target="_blank" rel="noreferrer">Google Maps・導航與街景 ↗</a></span></figcaption></figure>`);
   });
+
+  const addKitListening = (card, links) => {
+    if (card && !card.querySelector('.listen')) card.insertAdjacentHTML('beforeend', `<p class="listen">${links}</p>`);
+  };
+  addKitListening(kitCards[0], '<a href="https://www.youtube.com/watch?v=-Eoe_ZS0nE0" target="_blank" rel="noreferrer">聆聽｜Kit Armstrong 與 Le Concert Olympique：貝多芬現場演出 ↗</a>');
+  addKitListening(kitCards[1], '<a href="https://www.youtube.com/watch?v=UXGy1bpEAUw" target="_blank" rel="noreferrer">聆聽｜第三號鋼琴協奏曲 Op. 37：Barenboim／Mehta／Staatskapelle Berlin ↗</a>');
+  addKitListening(kitCards[2], '<a href="https://www.youtube.com/watch?v=gNQoZUudosU" target="_blank" rel="noreferrer">聆聽｜第五號《皇帝》協奏曲 ↗</a>　<a href="https://www.youtube.com/watch?v=fWGCB81TFPQ" target="_blank" rel="noreferrer">第七號交響曲 ↗</a>');
+  addKitListening(kitCards[3], '<a href="https://www.youtube.com/results?search_query=Beethoven+Choral+Fantasy+Op+80+complete+performance" target="_blank" rel="noreferrer">聆聽｜《合唱幻想曲》Op. 80 完整演出 ↗</a>　<a href="https://www.youtube.com/watch?v=gT91esZK90I" target="_blank" rel="noreferrer">第九號交響曲 ↗</a>');
+  addKitListening(kitCards[4], '<a href="https://www.youtube.com/results?search_query=Beethoven+Violin+Concerto+Op.+61a+Piano+Version+complete" target="_blank" rel="noreferrer">聆聽｜小提琴協奏曲鋼琴版 Op. 61a ↗</a>');
+  addKitListening(document.querySelector('#hamburg'), '<a href="https://www.youtube.com/watch?v=0MnaTce3uzI" target="_blank" rel="noreferrer">聆聽｜第四號鋼琴協奏曲 Op. 58 ↗</a>　<a href="https://www.youtube.com/watch?v=fuPrcnpIRx8" target="_blank" rel="noreferrer">第五號交響曲 Op. 67 ↗</a>');
+  addKitListening(document.querySelector('#basel'), '<a href="https://www.youtube.com/results?search_query=Beethoven+Choral+Fantasy+Op+80+complete+performance" target="_blank" rel="noreferrer">聆聽｜《合唱幻想曲》Op. 80 ↗</a>　<a href="https://www.youtube.com/watch?v=gT91esZK90I" target="_blank" rel="noreferrer">第九號交響曲 ↗</a>');
+  addKitListening(document.querySelector('#erlangen'), '<a href="https://www.youtube.com/watch?v=UXGy1bpEAUw" target="_blank" rel="noreferrer">聆聽｜第三號鋼琴協奏曲 Op. 37 ↗</a>');
+  addKitListening(document.querySelector('#zurich'), '<a href="https://www.youtube.com/watch?v=-Eoe_ZS0nE0" target="_blank" rel="noreferrer">聆聽｜Kit Armstrong 與 Le Concert Olympique：貝多芬現場演出 ↗</a>');
+  addKitListening(document.querySelector('#dortmund'), '<a href="https://www.youtube.com/watch?v=ByYi1JMD__Q" target="_blank" rel="noreferrer">聆聽｜第一號鋼琴協奏曲 ↗</a>　<a href="https://www.youtube.com/watch?v=VCMyFAOa5Fs" target="_blank" rel="noreferrer">第六號《田園》交響曲 ↗</a>');
+  addKitListening(document.querySelector('#frankfurt'), '<a href="https://www.youtube.com/results?search_query=Beethoven+Piano+Concerto+No.+2+Op.+19+complete+performance" target="_blank" rel="noreferrer">聆聽｜第二號鋼琴協奏曲 Op. 19 ↗</a>');
 
   const bonnGeneral = document.querySelectorAll('div#bonn')[1];
   const cultureVenues = [
