@@ -60,6 +60,10 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   coverStyle.rel = 'stylesheet';
   coverStyle.href = '../beethoven-2027-cover.css';
   document.head.append(coverStyle);
+  const peopleStyle = document.createElement('link');
+  peopleStyle.rel = 'stylesheet';
+  peopleStyle.href = '../beethoven-2027-people.css';
+  document.head.append(peopleStyle);
 
   const m3Hero = document.querySelector('.m3-hero');
   if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-cover.png" alt="貝多芬水彩畫像，手持羽筆"></figure>');
@@ -83,8 +87,24 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
     ['墨爾本 Symphony Orchestra', 'https://www.mso.com.au/performance/2027-opening-night-ode-to-joy']
   ];
   const firstSection = document.querySelector('.m3-section');
+  const people = [
+    ['Kit Armstrong', '鋼琴・Beethoven27', 'Beethoven27 的鋼琴家；與 Jan Caeyers、Le Concert Olympique 橫跨 27 城，將協奏曲、交響曲與室內樂放在同一趟巡演中。', 'https://images.universal-music.de/img/assets/517/517396/195/kit-armstrong-.jpg', 'Deutsche Grammophon photo gallery', 'https://www.beethoven27.com/programme/beethoven-tour'],
+    ['Jan Caeyers', '指揮、貝多芬研究者・Beethoven27', 'Le Concert Olympique 的指揮與本計畫的策畫核心；在波昂的《致永恆的愛人》音樂朗讀中也擔任構思與朗讀。', 'https://img.ccha.be/n2iPYEEXpksXdoLfYPeQAbx0_Sbq1FyJQMDVhVJc0bw/c%3A3840%3A2016%3Afp%3A0.5%3A0.33/s%3A1200%3A630%3A1/aHR0cHM6Ly93d3cuY2NoYS5iZS8vY21zX2ZpbGVzL3N5c3RlbS9pbWFnZXMvaW1nODUzMV9vcmlnLmpwZw', 'Cultuurcentrum Hasselt image', 'https://www.beethoven27.com/programme/beethoven-tour'],
+    ['Boris Giltburg', '鋼琴・台北五首協奏曲', '台北兩晚五首鋼琴協奏曲計畫的獨奏者。其貝多芬協奏曲錄音也能直接對照第一至第五號的不同尺度。', 'https://concoursreineelisabeth.be/DocMultiInterne/48000/47448_1920_2400_80_1575885662.jpg', 'Queen Elisabeth Competition portrait', 'https://borisgiltburg.com/recordings/beethoven-piano-concertos-nos-5-and-0/'],
+    ['Pietari Inkinen', '指揮・台北五首協奏曲', '與 Boris Giltburg、臺北市立交響樂團合作的指揮；本頁台北場將五首鋼琴協奏曲分成兩晚呈現。', 'https://keynoteartistmanagement.com/media/2995/pi_credit-kaupo-kikkas_08285.jpg?center=0.28703703703703703%2C0.46759259259259262&height=500&mode=crop&rnd=134056898920000000&width=500', 'Keynote Artist Management portrait', 'https://pietariinkinen.com/videos/'],
+    ['Jaime Martín', '指揮・墨爾本第九號', '墨爾本交響樂團首席指揮；2027 樂季開幕以《第九號交響曲》紀念兩百週年。', 'https://cdn.bachtrack.com/files/436929-10.jpg', 'Bachtrack portrait', 'https://www.mso.com.au/performance/2027-opening-night-ode-to-joy']
+  ];
+  if (firstSection && !document.querySelector('#people')) firstSection.insertAdjacentHTML('beforebegin', `<section class="m3-section m3-people" id="people"><h2>焦點參與者</h2><p>從本頁活動中挑出直接參與的演出者；點名字可讀英文官方介紹或活動頁。</p><div class="m3-people-grid">${people.map(([name, role, bio, image, credit, href]) => `<figure class="m3-person"><img src="${image}" alt="${name} 肖像" loading="lazy"><figcaption><p class="role">${role}</p><h3><a href="${href}" target="_blank" rel="noreferrer">${name} ↗</a></h3><p>${bio}</p><p class="photo-credit">Photo: <a href="${image}" target="_blank" rel="noreferrer">${credit} ↗</a></p></figcaption></figure>`).join('')}</div></section>`);
   if (firstSection && !document.querySelector('#english-information')) firstSection.insertAdjacentHTML('beforebegin', `<section class="m3-section" id="english-information"><h2>English information &amp; booking pages</h2><p>以下為主辦方提供的英文頁面；個別城市的原始活動連結仍完整保留於各場介紹中。</p><div class="city-list">${englishLinks.map(([name, href]) => `<a href="${href}" target="_blank" rel="noreferrer">${name} ↗</a>`).join('')}</div></section>`);
   if (firstSection && !document.querySelector('#direct-listening')) firstSection.insertAdjacentHTML('beforebegin', `<section class="m3-section m3-listening" id="direct-listening"><h2>直接聆聽：本文提及的曲目</h2><p>優先連至本頁活動的參與演出者；其餘採可靠完整演出，標示為「延伸版本」。</p><ul><li><a href="https://www.youtube.com/watch?v=-Eoe_ZS0nE0" target="_blank" rel="noreferrer">Kit Armstrong／Le Concert Olympique：第三號《英雄》與三重協奏曲 ↗</a></li><li><a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">Boris Giltburg：第四號鋼琴協奏曲 ↗</a></li><li><a href="https://www.youtube.com/watch?v=836fTBp5Qtg" target="_blank" rel="noreferrer">Boris Giltburg：第五號《皇帝》協奏曲 ↗</a></li><li><a href="https://www.youtube.com/watch?v=ByYi1JMD__Q" target="_blank" rel="noreferrer">Martha Argerich：第一號鋼琴協奏曲（延伸版本）↗</a></li><li><a href="https://www.youtube.com/watch?v=0MnaTce3uzI" target="_blank" rel="noreferrer">Yuja Wang：第四號鋼琴協奏曲（延伸版本）↗</a></li><li><a href="https://www.youtube.com/watch?v=fuPrcnpIRx8" target="_blank" rel="noreferrer">第五號交響曲（延伸版本）↗</a></li><li><a href="https://www.youtube.com/watch?v=VCMyFAOa5Fs" target="_blank" rel="noreferrer">第六號《田園》交響曲（延伸版本）↗</a></li><li><a href="https://www.youtube.com/watch?v=fWGCB81TFPQ" target="_blank" rel="noreferrer">第七號交響曲（延伸版本）↗</a></li><li><a href="https://www.abc.net.au/listen/programs/lunchtime-concert/mso-spring-gala-beethovens-ninth/104767134" target="_blank" rel="noreferrer">Jaime Martín／Melbourne Symphony Orchestra：第九號（官方錄音）↗</a></li><li><a href="https://www.youtube.com/watch?v=gT91esZK90I" target="_blank" rel="noreferrer">第九號交響曲（延伸版本）↗</a></li></ul></section>`);
+  const jaimePhoto = 'https://melbourne-symphony-orchestra.s3.amazonaws.com/production/Staff/MSO-artistic-family-jaime-martin-1200x800.jpg';
+  const jaimeCard = [...document.querySelectorAll('.m3-person')].find((card) => card.textContent.includes('Jaime Martín'));
+  if (jaimeCard) {
+    jaimeCard.querySelector('img').src = jaimePhoto;
+    const credit = jaimeCard.querySelector('.photo-credit a');
+    credit.href = jaimePhoto;
+    credit.textContent = 'Melbourne Symphony Orchestra portrait ↗';
+  }
 }
 
 const twoPianosEvent = document.querySelector('#event');
