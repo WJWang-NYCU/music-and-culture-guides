@@ -100,7 +100,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
     ['sydney', 'Sydney Opera House・Concert Hall', '../assets/sydney-opera-house-venue.jpg', 'https://www.sydneysymphony.com/events/simone-young-conducts-beethoven-symphonies-4-and-5-2027', 'https://www.google.com/maps/search/?api=1&query=Sydney+Opera+House+Concert+Hall'],
     ['taipei', '國家音樂廳', 'https://image.ganref.jp/photos/members/prettypop/MDAwMDA2ODk0MA_MC42NTI1OTUwMCAxNzM5NjIyOTQ1_MTQ0Mjcz_3.jpg', 'https://www.npac-ntch.org/en'],
     ['sydney', 'Sydney Opera House・Beethoven Festival', 'https://images.baskercdn.com/sydneysymphony/media/v/1784612907860/SimoneYoungConductsBeethoven4-5_Event-Header.jpg?w=1200&h=630&fit=cover&fx=50&fy=50', 'https://www.sydneysymphony.com/events/simone-young-conducts-beethoven-symphonies-4-and-5-2027'],
-    ['melbourne', 'Hamer Hall・Melbourne Symphony Orchestra', 'https://melbourne-symphony-orchestra.s3.amazonaws.com/production/Concert-pages/2027-events/_1200x630_crop_center-center_82_none/2027-opening-night-ode-to-joy-1200x800.jpg?mtime=1785827016', 'https://www.mso.com.au/performance/2027-opening-night-ode-to-joy'],
+    ['melbourne', 'Hamer Hall・Melbourne Symphony Orchestra', '../assets/hamer-hall-venue.jpg', 'https://www.mso.com.au/your-visit/venues/arts-centre-melbourne-hamer-hall', 'https://www.google.com/maps/search/?api=1&query=Hamer+Hall+Melbourne'],
     ['leipzig', 'Gewandhaus Leipzig', 'https://img.destination.one/remote/.webp?mode=crop&quality=90&scale=both&url=https%3A%2F%2Fdam.destination.one%2F564376%2Fa81e4ff30d876d6fdce0b7dcc00b5669c6041cb034e200d8e7bf7ab96952252b%2Fgewandhaus-zu-leipzig.jpg&width=2560', 'https://www.gewandhausorchester.de/en/beethoven-festival-2027/', 'https://www.google.com/maps/search/?api=1&query=Gewandhaus+Leipzig'],
     ['berlin', '柏林愛樂廳・Philharmonie Berlin', 'https://www.berliner-philharmoniker.de/fileadmin/_processed_/1/c/csm_Philh_ganz_aussen_c_Heribert_Schindler_22A2963_9d4c256788.jpg', 'https://www.berliner-philharmoniker.de/ueber-uns/philharmonie-berlin/', 'https://www.google.com/maps/search/?api=1&query=Philharmonie+Berlin']
   ];
@@ -168,7 +168,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
   const melbourneListening = document.querySelector('#melbourne .listen');
-  if (melbourneListening) melbourneListening.innerHTML = '<a href="https://www.abc.net.au/listen/programs/lunchtime-concert/mso-spring-gala-beethovens-ninth/104767134" target="_blank" rel="noreferrer">收聽｜Jaime Martín 與 Melbourne Symphony Orchestra：第九號（本場演出組合的官方錄音）↗</a>';
+  if (melbourneListening) melbourneListening.innerHTML = '<a href="https://www.youtube.com/watch?v=gT91esZK90I" target="_blank" rel="noreferrer">聆聽｜第九號交響曲 Op. 125・YouTube 完整演出 ↗</a>　<a href="https://www.abc.net.au/listen/programs/lunchtime-concert/mso-spring-gala-beethovens-ninth/104767134" target="_blank" rel="noreferrer">官方錄音｜Jaime Martín 與 Melbourne Symphony Orchestra ↗</a>';
 
   const englishLinks = [
     ['波昂｜BTHVN2027', 'https://www.beethoven.de/bthvn2027en'],
