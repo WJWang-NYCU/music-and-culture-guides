@@ -71,7 +71,7 @@ if (twoPianosWorks && twoPianosEvent && !twoPianosEvent.querySelector('.actual-p
   twoPianosEvent.querySelector('.actual-programme')?.insertAdjacentHTML('afterend', `<section class="actual-programme-guides"><p class="eyebrow">依現場曲序・樂曲介紹與連結</p><h2>跟著曲子聽</h2>${actualGuide}</section>`);
 }
 
-const listeningSection = document.querySelector('#listen');
+const listeningSection = location.pathname.endsWith('/articles/chopin.html') ? document.querySelector('#listen') : null;
 if (listeningSection) {
   const more = document.createElement('p');
   more.innerHTML = '<strong>更多演奏連結：</strong> <a href="https://www.youtube.com/watch?v=ETH8NA-_zXw" target="_blank" rel="noreferrer">第二號詼諧曲・魯賓斯坦 ↗</a>、<a href="https://www.youtube.com/watch?v=x6o3VQ64vD8" target="_blank" rel="noreferrer">英雄波蘭舞曲・魯賓斯坦 ↗</a>、<a href="https://www.youtube.com/watch?v=v1CXY5NHvms" target="_blank" rel="noreferrer">搖籃曲・魯賓斯坦 ↗</a>、<a href="https://www.youtube.com/watch?v=fu3j0qtDTqo" target="_blank" rel="noreferrer">船歌・齊瑪曼 ↗</a>。';
