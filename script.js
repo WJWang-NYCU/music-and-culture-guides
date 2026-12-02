@@ -91,8 +91,8 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
 
   const venuePhotos = [
     ['vienna', 'Musikverein 金色大廳', 'https://wph-live.s3.amazonaws.com/media/filer_public_thumbnails/filer_public/ac/04/ac04b71f-ff79-4783-8c2d-37b3c92890b5/22.jpg__1615x900_q85_crop_subject_location-1300%2C1077_subsampling-2.jpg', 'https://b2b.wien.info/en/newsroom/beethoven-2027-in-vienna-1138276'],
-    ['london', 'Barbican Hall', 'https://www.barbican.org.uk/sites/default/files/styles/hero_constrained_small/public/images/Barbican%20Hall%20General.jpg?itok=29grsbfo', 'https://www.barbican.org.uk/hire/venue-hire/venues/barbican-hall', 'https://www.google.com/maps/search/?api=1&query=Barbican+Hall+London'],
-    ['porto', 'Casa da Música・Porto', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/1-Casa_da_Musica-exterior_%281%29.jpg/1200px-1-Casa_da_Musica-exterior_%281%29.jpg', 'https://commons.wikimedia.org/wiki/File:1-Casa_da_Musica-exterior_(1).jpg', 'https://www.google.com/maps/search/?api=1&query=Casa+da+M%C3%BAsica+Porto'],
+    ['london', 'Barbican Hall', '../assets/barbican-hall-venue.jpg', 'https://commons.wikimedia.org/wiki/File:London_Barbican_Hall_LSO_a.jpg', 'https://www.google.com/maps/search/?api=1&query=Barbican+Hall+London'],
+    ['porto', 'Casa da Música・Porto', '../assets/casa-da-musica-venue.jpg', 'https://commons.wikimedia.org/wiki/File:Casamusicaexterior.jpg', 'https://www.google.com/maps/search/?api=1&query=Casa+da+M%C3%BAsica+Porto'],
     ['stockholm', 'Konserthuset Stockholm・Beethoven Festival', 'https://www.konserthuset.se/globalassets/tonsattare/beethoven-ai-1400x832.jpg', 'https://www.konserthuset.se/en/programme/festivals--themes/beethoven-festival/'],
     ['taipei', '國家音樂廳', 'https://image.ganref.jp/photos/members/prettypop/MDAwMDA2ODk0MA_MC42NTI1OTUwMCAxNzM5NjIyOTQ1_MTQ0Mjcz_3.jpg', 'https://www.npac-ntch.org/en'],
     ['sydney', 'Sydney Opera House・Beethoven Festival', 'https://images.baskercdn.com/sydneysymphony/media/v/1784612907860/SimoneYoungConductsBeethoven4-5_Event-Header.jpg?w=1200&h=630&fit=cover&fx=50&fy=50', 'https://www.sydneysymphony.com/events/simone-young-conducts-beethoven-symphonies-4-and-5-2027'],
@@ -139,6 +139,8 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   if (leipzigCard && !leipzigCard.querySelector('.listen')) leipzigCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=ChcrZX2rZ1M" target="_blank" rel="noreferrer">聆聽｜《艾格蒙特》序曲 Op. 84・Kurt Masur／Gewandhausorchester Leipzig ↗</a>　<a href="https://www.youtube.com/watch?v=RegMZfOv4OU" target="_blank" rel="noreferrer">聆聽｜第五號交響曲 Op. 67・Herbert Blomstedt／Gewandhausorchester Leipzig ↗</a></p>');
   const londonCard = document.querySelector('#london .event-card');
   if (londonCard && !londonCard.querySelector('.listen')) londonCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=V3J_a--He3E" target="_blank" rel="noreferrer">聆聽｜郎朗：第四號鋼琴協奏曲 Op. 58・YouTube 完整演出 ↗</a></p>');
+  const portoCard = document.querySelector('#porto .event-card');
+  if (portoCard && !portoCard.querySelector('.listen')) portoCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=WN9FOk32uK4" target="_blank" rel="noreferrer">聆聽｜莫札特《安魂曲》K. 626・Claudio Abbado 完整演出 ↗</a></p>');
   const bonnListening = [
     [kitCards[2], '聆聽｜第五號《皇帝》鋼琴協奏曲・Boris Giltburg ↗', 'https://www.youtube.com/watch?v=836fTBp5Qtg'],
     [kitCards[3], '聆聽｜《合唱幻想曲》Op. 80・完整演出 ↗', 'https://www.youtube.com/watch?v=2YGnBZl6_rE', '聆聽｜第九號交響曲・完整演出 ↗', 'https://www.youtube.com/watch?v=gT91esZK90I'],
