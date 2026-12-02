@@ -91,17 +91,19 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
 
   const venuePhotos = [
     ['vienna', 'Musikverein 金色大廳', 'https://wph-live.s3.amazonaws.com/media/filer_public_thumbnails/filer_public/ac/04/ac04b71f-ff79-4783-8c2d-37b3c92890b5/22.jpg__1615x900_q85_crop_subject_location-1300%2C1077_subsampling-2.jpg', 'https://b2b.wien.info/en/newsroom/beethoven-2027-in-vienna-1138276'],
-    ['london', 'Barbican Hall', 'https://www.barbican.org.uk/sites/default/files/styles/large/public/images/2026-06/0422-CL-Website%20Banners-AW9.jpg.avif?itok=O4k5pjc9', 'https://www.barbican.org.uk/whats-on/series/beethoven-200-andris-nelsons-and-lang-lang'],
+    ['london', 'Barbican Hall', 'https://www.barbican.org.uk/sites/default/files/styles/hero_constrained_small/public/images/Barbican%20Hall%20General.jpg?itok=29grsbfo', 'https://www.barbican.org.uk/hire/venue-hire/venues/barbican-hall', 'https://www.google.com/maps/search/?api=1&query=Barbican+Hall+London'],
     ['porto', 'Casa da Música', 'https://casadamusica.com/wp-content/uploads/2026/11/20240512-a-pastoral-de-beethoven-cartao-1.jpg', 'https://casadamusica.com/en/beethoven-2027-en/'],
     ['stockholm', 'Konserthuset Stockholm・Beethoven Festival', 'https://www.konserthuset.se/globalassets/tonsattare/beethoven-ai-1400x832.jpg', 'https://www.konserthuset.se/en/programme/festivals--themes/beethoven-festival/'],
     ['taipei', '國家音樂廳', 'https://image.ganref.jp/photos/members/prettypop/MDAwMDA2ODk0MA_MC42NTI1OTUwMCAxNzM5NjIyOTQ1_MTQ0Mjcz_3.jpg', 'https://www.npac-ntch.org/en'],
     ['sydney', 'Sydney Opera House・Beethoven Festival', 'https://images.baskercdn.com/sydneysymphony/media/v/1784612907860/SimoneYoungConductsBeethoven4-5_Event-Header.jpg?w=1200&h=630&fit=cover&fx=50&fy=50', 'https://www.sydneysymphony.com/events/simone-young-conducts-beethoven-symphonies-4-and-5-2027'],
-    ['melbourne', 'Hamer Hall・Melbourne Symphony Orchestra', 'https://melbourne-symphony-orchestra.s3.amazonaws.com/production/Concert-pages/2027-events/_1200x630_crop_center-center_82_none/2027-opening-night-ode-to-joy-1200x800.jpg?mtime=1785827016', 'https://www.mso.com.au/performance/2027-opening-night-ode-to-joy']
+    ['melbourne', 'Hamer Hall・Melbourne Symphony Orchestra', 'https://melbourne-symphony-orchestra.s3.amazonaws.com/production/Concert-pages/2027-events/_1200x630_crop_center-center_82_none/2027-opening-night-ode-to-joy-1200x800.jpg?mtime=1785827016', 'https://www.mso.com.au/performance/2027-opening-night-ode-to-joy'],
+    ['leipzig', 'Gewandhaus Leipzig', 'https://img.destination.one/remote/.webp?mode=crop&quality=90&scale=both&url=https%3A%2F%2Fdam.destination.one%2F564376%2Fa81e4ff30d876d6fdce0b7dcc00b5669c6041cb034e200d8e7bf7ab96952252b%2Fgewandhaus-zu-leipzig.jpg&width=2560', 'https://www.gewandhausorchester.de/en/beethoven-festival-2027/', 'https://www.google.com/maps/search/?api=1&query=Gewandhaus+Leipzig'],
+    ['berlin', '柏林愛樂廳・Philharmonie Berlin', 'https://www.berliner-philharmoniker.de/fileadmin/_processed_/1/c/csm_Philh_ganz_aussen_c_Heribert_Schindler_22A2963_9d4c256788.jpg', 'https://www.berliner-philharmoniker.de/ueber-uns/philharmonie-berlin/', 'https://www.google.com/maps/search/?api=1&query=Philharmonie+Berlin']
   ];
-  venuePhotos.forEach(([id, name, image, source]) => {
+  venuePhotos.forEach(([id, name, image, source, map]) => {
     const city = document.querySelector(`#${id}`);
     const card = city?.querySelector('.event-card');
-    if (card && !city.querySelector('.m3-venue-photo')) card.insertAdjacentHTML('afterend', `<figure class="m3-venue-photo"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><a href="${source}" target="_blank" rel="noreferrer">${name}・主辦方／場館圖片與活動資訊 ↗</a></figcaption></figure>`);
+    if (card && !city.querySelector('.m3-venue-photo')) card.insertAdjacentHTML('afterend', `<figure class="m3-venue-photo"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><a href="${source}" target="_blank" rel="noreferrer">${name}・主辦方／場館圖片與活動資訊 ↗</a>${map ? `　<a href="${map}" target="_blank" rel="noreferrer">Google Maps・導航與街景 ↗</a>` : ''}</figcaption></figure>`);
   });
 
   const kitCards = document.querySelectorAll('#kit .city-group .event-card');
@@ -135,6 +137,8 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   if (viennaPlacesCard && !viennaPlacesCard.querySelector('.m3-place-maps')) viennaPlacesCard.insertAdjacentHTML('beforeend', '<p class="m3-place-maps"><strong>Google Maps：</strong> <a href="https://www.google.com/maps/search/?api=1&query=Beethoven+Museum+Heiligenstadt+Vienna" target="_blank" rel="noreferrer">海利根施塔特故居・導航與街景 ↗</a>　<a href="https://www.google.com/maps/search/?api=1&query=Beethoven+Pasqualatihaus+Vienna" target="_blank" rel="noreferrer">帕斯夸拉蒂宅・導航與街景 ↗</a></p>');
   const leipzigCard = document.querySelector('#leipzig .event-card');
   if (leipzigCard && !leipzigCard.querySelector('.listen')) leipzigCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=ChcrZX2rZ1M" target="_blank" rel="noreferrer">聆聽｜《艾格蒙特》序曲 Op. 84・Kurt Masur／Gewandhausorchester Leipzig ↗</a>　<a href="https://www.youtube.com/watch?v=RegMZfOv4OU" target="_blank" rel="noreferrer">聆聽｜第五號交響曲 Op. 67・Herbert Blomstedt／Gewandhausorchester Leipzig ↗</a></p>');
+  const londonCard = document.querySelector('#london .event-card');
+  if (londonCard && !londonCard.querySelector('.listen')) londonCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=V3J_a--He3E" target="_blank" rel="noreferrer">聆聽｜郎朗：第四號鋼琴協奏曲 Op. 58・YouTube 完整演出 ↗</a></p>');
 
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
