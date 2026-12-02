@@ -95,6 +95,8 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
     ['porto', 'Casa da Música・Porto', '../assets/casa-da-musica-venue.jpg', 'https://commons.wikimedia.org/wiki/File:Casamusicaexterior.jpg', 'https://www.google.com/maps/search/?api=1&query=Casa+da+M%C3%BAsica+Porto'],
     ['stockholm', 'Konserthuset Stockholm・Beethoven Festival', '../assets/konserthuset-stockholm-venue.jpg', 'https://commons.wikimedia.org/wiki/File:Konserthuset_april_2017h.jpg', 'https://www.google.com/maps/search/?api=1&query=Konserthuset+Stockholm'],
     ['tokyo', '東京歌劇城音樂廳・Takemitsu Memorial', '../assets/takemitsu-memorial-venue.png', 'https://www.yamaha-ss.co.jp/halls-in-japan/tokyo-tokyooperacity.html', 'https://www.google.com/maps/search/?api=1&query=Tokyo+Opera+City+Concert+Hall+Takemitsu+Memorial'],
+    ['ny', 'Carnegie Hall・New York', '../assets/carnegie-hall-venue.jpg', 'https://americansymphony.org/concerts/beethoven-a-voyage-beyond/', 'https://www.google.com/maps/search/?api=1&query=Carnegie+Hall+New+York'],
+    ['sao', 'Sala São Paulo', '../assets/sala-sao-paulo-venue.jpg', 'https://osesp.art.br/osesp/en/concerto/1951?date=2027-04-10T19%3A30%3A00.000Z', 'https://www.google.com/maps/search/?api=1&query=Sala+S%C3%A3o+Paulo'],
     ['taipei', '國家音樂廳', 'https://image.ganref.jp/photos/members/prettypop/MDAwMDA2ODk0MA_MC42NTI1OTUwMCAxNzM5NjIyOTQ1_MTQ0Mjcz_3.jpg', 'https://www.npac-ntch.org/en'],
     ['sydney', 'Sydney Opera House・Beethoven Festival', 'https://images.baskercdn.com/sydneysymphony/media/v/1784612907860/SimoneYoungConductsBeethoven4-5_Event-Header.jpg?w=1200&h=630&fit=cover&fx=50&fy=50', 'https://www.sydneysymphony.com/events/simone-young-conducts-beethoven-symphonies-4-and-5-2027'],
     ['melbourne', 'Hamer Hall・Melbourne Symphony Orchestra', 'https://melbourne-symphony-orchestra.s3.amazonaws.com/production/Concert-pages/2027-events/_1200x630_crop_center-center_82_none/2027-opening-night-ode-to-joy-1200x800.jpg?mtime=1785827016', 'https://www.mso.com.au/performance/2027-opening-night-ode-to-joy'],
@@ -147,6 +149,10 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   const tokyoCards = document.querySelectorAll('#tokyo .event-card');
   if (tokyoCards[0] && !tokyoCards[0].querySelector('.listen')) tokyoCards[0].insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=fuPrcnpIRx8" target="_blank" rel="noreferrer">聆聽｜第五號交響曲 Op. 67・完整演出 ↗</a>　<a href="https://www.youtube.com/watch?v=VCMyFAOa5Fs" target="_blank" rel="noreferrer">聆聽｜第六號《田園》Op. 68・完整演出 ↗</a></p>');
   if (tokyoCards[1] && !tokyoCards[1].querySelector('.listen')) tokyoCards[1].insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=fWGCB81TFPQ" target="_blank" rel="noreferrer">聆聽｜第七號交響曲 Op. 92・完整演出 ↗</a>　<a href="https://www.youtube.com/watch?v=TqFF40XHqK4" target="_blank" rel="noreferrer">聆聽｜第八號交響曲 Op. 93・Petrenko／柏林愛樂 ↗</a></p>');
+  const newYorkCard = document.querySelector('#ny .event-card');
+  if (newYorkCard && !newYorkCard.querySelector('.listen')) newYorkCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=wOjrhh1Fcvk" target="_blank" rel="noreferrer">聆聽｜C 大調彌撒 Op. 86・完整演出 ↗</a></p>');
+  const saoCard = document.querySelector('#sao .event-card');
+  if (saoCard && !saoCard.querySelector('.listen')) saoCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=ByYi1JMD__Q" target="_blank" rel="noreferrer">聆聽｜第一號鋼琴協奏曲・Martha Argerich ↗</a>　<a href="https://www.youtube.com/watch?v=836fTBp5Qtg" target="_blank" rel="noreferrer">聆聽｜第五號《皇帝》協奏曲・Boris Giltburg ↗</a></p>');
   const bonnListening = [
     [kitCards[2], '聆聽｜第五號《皇帝》鋼琴協奏曲・Boris Giltburg ↗', 'https://www.youtube.com/watch?v=836fTBp5Qtg'],
     [kitCards[3], '聆聽｜《合唱幻想曲》Op. 80・完整演出 ↗', 'https://www.youtube.com/watch?v=2YGnBZl6_rE', '聆聽｜第九號交響曲・完整演出 ↗', 'https://www.youtube.com/watch?v=gT91esZK90I'],
