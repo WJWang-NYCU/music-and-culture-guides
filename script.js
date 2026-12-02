@@ -82,7 +82,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
 
   const maps = document.querySelectorAll('.m3-map');
   maps[1]?.setAttribute('preserveAspectRatio', 'none');
-  const addMapHotspots = (map, places) => places.forEach(([id, label, x, y, kit]) => map.insertAdjacentHTML('beforeend', `<a class="map-hotspot${kit ? ' kit-hotspot' : ''}" href="#${id}" aria-label="前往${label}活動介紹"><title>${label}：前往活動介紹</title><circle cx="${x}" cy="${y}" r="10"/></a>`));
+  const addMapHotspots = (map, places) => places.forEach(([id, label, x, y, kit]) => map.insertAdjacentHTML('beforeend', `<a class="map-hotspot${kit ? ' kit-hotspot' : ''}" href="#${id}" aria-label="前往${label}活動介紹"><title>${label}：前往活動介紹</title><circle cx="${x}" cy="${y}" r="4"/></a>`));
   const hideOldMapMarkers = (map, positions) => positions.forEach(([x, y]) => map.insertAdjacentHTML('beforeend', `<circle class="map-marker-mask" cx="${x}" cy="${y}" r="15" aria-hidden="true"/>`));
   if (maps[0] && !maps[0].querySelector('.map-hotspot')) addMapHotspots(maps[0], [
     ['ny', '紐約', 296, 141], ['kit', '歐洲各站／Kit Armstrong', 530, 104, true], ['tokyo', '東京', 889, 159], ['taipei', '台北', 838, 194], ['sao', '聖保羅', 372, 356], ['sydney', '雪梨', 920, 391], ['melbourne', '墨爾本', 903, 405]
