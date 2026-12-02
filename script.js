@@ -119,6 +119,16 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
     if (card && !card.nextElementSibling?.classList.contains('m3-kit-venue')) card.insertAdjacentHTML('afterend', `<figure class="m3-kit-venue"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><strong>${name}</strong><span>場館照片與活動資訊；地圖開啟後可用右下角的街景人偶進入 Street View。</span><span class="m3-kit-venue-links"><a href="${source}" target="_blank" rel="noreferrer">英文活動／場館資訊 ↗</a><a href="${map}" target="_blank" rel="noreferrer">Google Maps・導航與街景 ↗</a></span></figcaption></figure>`);
   });
 
+  const bonnGeneral = document.querySelectorAll('div#bonn')[1];
+  const cultureVenues = [
+    [bonnGeneral?.querySelector('.event-card'), 'Beethovenfest／Beethoven Orchester Bonn・Beethovenhalle', 'https://www.denkmalschutz.de/fileadmin/_processed_/6/c/csm_9920_1_Beethovenhalle_Bonn_NW_d648953764.jpg', 'https://www.beethovenfest.de/en/beethoven-fruehling', 'https://www.google.com/maps/search/?api=1&query=Beethovenhalle+Bonn'],
+    [bonnGeneral?.querySelectorAll('.event-card')[1], 'Beethoven-Haus Bonn', 'https://www.aso.org/assets/img/AdobeStock_102088654-97a64e2e30.jpeg', 'https://www.beethoven.de/bthvn2027en', 'https://www.google.com/maps/search/?api=1&query=Beethoven-Haus+Bonn'],
+    [document.querySelector('#vienna .event-card:nth-of-type(2)'), 'MusikTheater an der Wien・Linke Wienzeile 6', 'https://commons.wikimedia.org/wiki/Special:FilePath/Theater%20an%20der%20Wien%20Fassade.jpg?width=1200', 'https://www.theater-wien.at/de/presse/pressedownloads/spielstaetten/1/Theater-an-der-Wien', 'https://www.google.com/maps/search/?api=1&query=MusikTheater+an+der+Wien']
+  ];
+  cultureVenues.forEach(([card, name, image, source, map]) => {
+    if (card && !card.nextElementSibling?.classList.contains('m3-kit-venue')) card.insertAdjacentHTML('afterend', `<figure class="m3-kit-venue"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><strong>${name}</strong><span>建築／場館照片；地圖開啟後可用右下角的街景人偶進入 Street View。</span><span class="m3-kit-venue-links"><a href="${source}" target="_blank" rel="noreferrer">英文活動／場館資訊 ↗</a><a href="${map}" target="_blank" rel="noreferrer">Google Maps・導航與街景 ↗</a></span></figcaption></figure>`);
+  });
+
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
   const melbourneListening = document.querySelector('#melbourne .listen');
