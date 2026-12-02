@@ -51,6 +51,34 @@ if (twoPianosWorks) {
   twoPianosWorks.insertAdjacentHTML('beforeend', `<aside class="revolution-card"><p class="eyebrow">影劇延伸</p><h3>《Four Hands, Two Sonatas》裡的《骷髏之舞》</h3><figure class="article-image"><img src="../assets/K_Drama_Four_Hands.png" alt="Four Hands Two Sonatas 兩位主角的水彩人物插畫"><figcaption>《Four Hands, Two Sonatas》人物水彩插畫，非劇照。</figcaption></figure><p>韓劇《Four Hands, Two Sonatas》（포핸즈）以兩位鋼琴學生的競爭與合作為主線。這段《骷髏之舞》把四手聯彈放進劇情：兩人必須共用一台琴的音域與空間，與兩台鋼琴八手的分工形成有趣對照。</p><p>觀看時，可以留意兩位角色如何處理同一架琴上的手位、起音與節奏同步，再回頭比較八手版本裡四人分配低音、旋律與裝飾音的方式。<a href="https://www.youtube.com/watch?v=U7aOEDO5egM&list=RDU7aOEDO5egM&start_radio=1" target="_blank" rel="noreferrer">宋江、李濬榮《骷髏之舞》四手聯彈片段 ↗</a></p></aside>`);
 }
 
+if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
+  const pdfStyle = document.createElement('link');
+  pdfStyle.rel = 'stylesheet';
+  pdfStyle.href = '../beethoven-2027-pdf.css';
+  document.head.append(pdfStyle);
+
+  const taipeiListening = document.querySelector('#taipei .listen');
+  if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
+  const melbourneListening = document.querySelector('#melbourne .listen');
+  if (melbourneListening) melbourneListening.innerHTML = '<a href="https://www.abc.net.au/listen/programs/lunchtime-concert/mso-spring-gala-beethovens-ninth/104767134" target="_blank" rel="noreferrer">收聽｜Jaime Martín 與 Melbourne Symphony Orchestra：第九號（本場演出組合的官方錄音）↗</a>';
+
+  const englishLinks = [
+    ['波昂｜BTHVN2027', 'https://www.beethoven.de/bthvn2027en'],
+    ['維也納｜官方 2027 紀念年', 'https://b2b.wien.info/en/newsroom/beethoven-2027-in-vienna-1138276'],
+    ['柏林愛樂｜Beethoven 200', 'https://www.berliner-philharmoniker.de/en/beethoven-200/'],
+    ['倫敦 Barbican｜Beethoven 200', 'https://www.barbican.org.uk/whats-on/series/beethoven-200-andris-nelsons-and-lang-lang'],
+    ['波多 Casa da Música｜Beethoven 2027', 'https://casadamusica.com/en/beethoven-2027-en/'],
+    ['斯德哥爾摩 Konserthuset｜Beethoven Festival', 'https://www.konserthuset.se/en/programme/festivals--themes/beethoven-festival/'],
+    ['東京 Bach Collegium Japan｜The Path to Beethoven', 'https://bachcollegiumjapan.org/en/schedule/subsc179-052027-en/'],
+    ['紐約 American Symphony Orchestra', 'https://americansymphony.org/concerts/beethoven-a-voyage-beyond/'],
+    ['聖保羅 OSESP', 'https://osesp.art.br/osesp/en/concerto/1951?date=2027-04-10T19%3A30%3A00.000Z'],
+    ['雪梨 Symphony Orchestra', 'https://www.sydneysymphony.com/events/simone-young-conducts-beethoven-symphonies-4-and-5-2027'],
+    ['墨爾本 Symphony Orchestra', 'https://www.mso.com.au/performance/2027-opening-night-ode-to-joy']
+  ];
+  const firstSection = document.querySelector('.m3-section');
+  if (firstSection && !document.querySelector('#english-information')) firstSection.insertAdjacentHTML('beforebegin', `<section class="m3-section" id="english-information"><h2>English information &amp; booking pages</h2><p>以下為主辦方提供的英文頁面；個別城市的原始活動連結仍完整保留於各場介紹中。</p><div class="city-list">${englishLinks.map(([name, href]) => `<a href="${href}" target="_blank" rel="noreferrer">${name} ↗</a>`).join('')}</div></section>`);
+}
+
 const twoPianosEvent = document.querySelector('#event');
 if (twoPianosWorks && twoPianosEvent && !twoPianosEvent.querySelector('.actual-programme')) {
   twoPianosEvent.querySelector('h2').textContent = '實際演出曲目與當日導聆';
