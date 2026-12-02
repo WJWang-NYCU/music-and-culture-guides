@@ -131,6 +131,10 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
 
   const leonoreCard = document.querySelector('#vienna .event-card:nth-of-type(2)');
   if (leonoreCard && !leonoreCard.querySelector('.listen')) leonoreCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=BeULUEPqUiQ" target="_blank" rel="noreferrer">聆聽｜貝多芬《Leonore》（1805 年三幕原始版）完整演出・YouTube ↗</a></p>');
+  const viennaPlacesCard = document.querySelector('#vienna .event-card:nth-of-type(3)');
+  if (viennaPlacesCard && !viennaPlacesCard.querySelector('.m3-place-maps')) viennaPlacesCard.insertAdjacentHTML('beforeend', '<p class="m3-place-maps"><strong>Google Maps：</strong> <a href="https://www.google.com/maps/search/?api=1&query=Beethoven+Museum+Heiligenstadt+Vienna" target="_blank" rel="noreferrer">海利根施塔特故居・導航與街景 ↗</a>　<a href="https://www.google.com/maps/search/?api=1&query=Beethoven+Pasqualatihaus+Vienna" target="_blank" rel="noreferrer">帕斯夸拉蒂宅・導航與街景 ↗</a></p>');
+  const leipzigCard = document.querySelector('#leipzig .event-card');
+  if (leipzigCard && !leipzigCard.querySelector('.listen')) leipzigCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=ChcrZX2rZ1M" target="_blank" rel="noreferrer">聆聽｜《艾格蒙特》序曲 Op. 84・Kurt Masur／Gewandhausorchester Leipzig ↗</a>　<a href="https://www.youtube.com/watch?v=RegMZfOv4OU" target="_blank" rel="noreferrer">聆聽｜第五號交響曲 Op. 67・Herbert Blomstedt／Gewandhausorchester Leipzig ↗</a></p>');
 
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
