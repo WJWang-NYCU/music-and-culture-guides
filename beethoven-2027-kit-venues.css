@@ -1,0 +1,8 @@
+.m3-kit-venue{margin:18px 0 28px;border:1px solid #cbbda6;background:#f7f1e6;box-shadow:0 7px 16px rgba(67,48,29,.09)}
+.m3-kit-venue img{display:block;width:100%;height:260px;object-fit:cover}
+.m3-kit-venue figcaption{padding:12px 15px 14px;color:#4e4b44;font:14px/1.55 "Noto Serif TC",serif}
+.m3-kit-venue strong{display:block;color:#743427;font-size:16px}
+.m3-kit-venue-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.m3-kit-venue-links a{display:inline-block;padding:5px 9px;border:1px solid #9c563f;color:#743427;background:#fffaf2;text-decoration:none}
+.m3-kit-venue-links a:hover,.m3-kit-venue-links a:focus{background:#743427;color:#fffaf2}
+@media (max-width:640px){.m3-kit-venue img{height:205px}.m3-kit-venue figcaption{font-size:13px}}

@@ -72,6 +72,10 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   venueStyle.rel = 'stylesheet';
   venueStyle.href = '../beethoven-2027-venues.css';
   document.head.append(venueStyle);
+  const kitVenueStyle = document.createElement('link');
+  kitVenueStyle.rel = 'stylesheet';
+  kitVenueStyle.href = '../beethoven-2027-kit-venues.css';
+  document.head.append(kitVenueStyle);
 
   const m3Hero = document.querySelector('.m3-hero');
   if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-200-cover.png" alt="貝多芬逝世 200 週年特輯封面"></figure>');
@@ -98,6 +102,21 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
     const city = document.querySelector(`#${id}`);
     const card = city?.querySelector('.event-card');
     if (card && !city.querySelector('.m3-venue-photo')) card.insertAdjacentHTML('afterend', `<figure class="m3-venue-photo"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><a href="${source}" target="_blank" rel="noreferrer">${name}・主辦方／場館圖片與活動資訊 ↗</a></figcaption></figure>`);
+  });
+
+  const kitCards = document.querySelectorAll('#kit .city-group .event-card');
+  const kitVenues = [
+    [kitCards[0], 'Beethoven-Haus Bonn', 'https://www.aso.org/assets/img/AdobeStock_102088654-97a64e2e30.jpeg', 'https://www.beethoven.de/en/', 'https://www.google.com/maps/search/?api=1&query=Beethoven-Haus+Bonn'],
+    [kitCards[1], 'Beethovenhalle Bonn・大廳', 'https://www.denkmalschutz.de/fileadmin/_processed_/a/d/csm_9920_BeethovenhalleBonn_NW_C_BeethovenhalleBonn_4_f46913e42e.jpg', 'https://www.beethovenhalle.de/', 'https://www.google.com/maps/search/?api=1&query=Beethovenhalle+Bonn'],
+    [document.querySelector('#hamburg'), 'Elbphilharmonie Hamburg・Großer Saal', 'https://d3c80vss50ue25.cloudfront.net/media/filer_public_thumbnails/filer_public/68/ad/68ad60c0-01ee-437f-8f0e-be33b35c1379/kit_armstrong_jan_caeyers_c.jpg__1920x1920_q85_subject_location-741%2C795_subsampling-2_upscale.jpg', 'https://www.elbphilharmonie.de/en/whats-on/le-concert-olympique-kit-armstrong-jan-caeyers/28277', 'https://www.google.com/maps/search/?api=1&query=Elbphilharmonie+Hamburg'],
+    [document.querySelector('#basel'), 'Stadtcasino Basel・Musiksaal', 'https://www.sinfonieorchesterbasel.ch/media/filer_public/f3/30/f3302a9f-0519-48bb-bf0a-25f50c9a9361/stadtcasino_musiksaal.jpg', 'https://www.stadtcasino-basel.ch/de/', 'https://www.google.com/maps/search/?api=1&query=Stadtcasino+Basel'],
+    [document.querySelector('#erlangen'), 'Heinrich-Lades-Halle・Erlangen', 'https://www.nuernbergersymphoniker.de/Dateien/konzerte/kachel/erlangen_ladeshalle-nuernberger-symphoniker.jpg', 'https://www.gve.de/kit-armstrong-le-concert-olympique-2027/', 'https://www.google.com/maps/search/?api=1&query=Heinrich-Lades-Halle+Erlangen'],
+    [document.querySelector('#zurich'), 'Tonhalle Zürich・Große Tonhalle', 'https://tonhalle-orchester.org/site/assets/files/235858/header-th-totale-c-georg-aerni-1300x731px.1300x731.jpg', 'https://www.tonhalle-orchester.ch/home-tz/', 'https://www.google.com/maps/search/?api=1&query=Tonhalle+Z%C3%BCrich'],
+    [document.querySelector('#dortmund'), 'Kokerei Hansa・戶外場地 Wolkenbühne', 'https://commons.wikimedia.org/wiki/Special:FilePath/Kokerei%20Hansa%20(01).jpg?width=1200', 'https://www.klavierfestival.de/konzert/2027_kit-armstrong/', 'https://www.google.com/maps/search/?api=1&query=Kokerei+Hansa+Wolkenb%C3%BChne+Dortmund'],
+    [document.querySelector('#frankfurt'), 'Alte Oper Frankfurt・Mozart Saal', 'https://www.alteoper.de/media/filer_public/6a/03/6a03400c-29ea-45ac-afad-79b895d2cc0a/18112025_werkstattkonzert_neue_raumakustik_mozart_saal_c_alte_oper_frankfurt_salar_baygan_2_1.jpg', 'https://www.alteoper.de/en/programme/beethoven-ki/18975', 'https://www.google.com/maps/search/?api=1&query=Alte+Oper+Frankfurt+Mozart+Saal']
+  ];
+  kitVenues.forEach(([card, name, image, source, map]) => {
+    if (card && !card.nextElementSibling?.classList.contains('m3-kit-venue')) card.insertAdjacentHTML('afterend', `<figure class="m3-kit-venue"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><strong>${name}</strong><span>場館照片與活動資訊；地圖開啟後可用右下角的街景人偶進入 Street View。</span><span class="m3-kit-venue-links"><a href="${source}" target="_blank" rel="noreferrer">英文活動／場館資訊 ↗</a><a href="${map}" target="_blank" rel="noreferrer">Google Maps・導航與街景 ↗</a></span></figcaption></figure>`);
   });
 
   const taipeiListening = document.querySelector('#taipei .listen');
