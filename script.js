@@ -56,6 +56,13 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   pdfStyle.rel = 'stylesheet';
   pdfStyle.href = '../beethoven-2027-pdf.css';
   document.head.append(pdfStyle);
+  const coverStyle = document.createElement('link');
+  coverStyle.rel = 'stylesheet';
+  coverStyle.href = '../beethoven-2027-cover.css';
+  document.head.append(coverStyle);
+
+  const m3Hero = document.querySelector('.m3-hero');
+  if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-cover.png" alt="貝多芬水彩畫像，手持羽筆"></figure>');
 
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
@@ -77,6 +84,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   ];
   const firstSection = document.querySelector('.m3-section');
   if (firstSection && !document.querySelector('#english-information')) firstSection.insertAdjacentHTML('beforebegin', `<section class="m3-section" id="english-information"><h2>English information &amp; booking pages</h2><p>以下為主辦方提供的英文頁面；個別城市的原始活動連結仍完整保留於各場介紹中。</p><div class="city-list">${englishLinks.map(([name, href]) => `<a href="${href}" target="_blank" rel="noreferrer">${name} ↗</a>`).join('')}</div></section>`);
+  if (firstSection && !document.querySelector('#direct-listening')) firstSection.insertAdjacentHTML('beforebegin', `<section class="m3-section m3-listening" id="direct-listening"><h2>直接聆聽：本文提及的曲目</h2><p>優先連至本頁活動的參與演出者；其餘採可靠完整演出，標示為「延伸版本」。</p><ul><li><a href="https://www.youtube.com/watch?v=-Eoe_ZS0nE0" target="_blank" rel="noreferrer">Kit Armstrong／Le Concert Olympique：第三號《英雄》與三重協奏曲 ↗</a></li><li><a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">Boris Giltburg：第四號鋼琴協奏曲 ↗</a></li><li><a href="https://www.youtube.com/watch?v=836fTBp5Qtg" target="_blank" rel="noreferrer">Boris Giltburg：第五號《皇帝》協奏曲 ↗</a></li><li><a href="https://www.youtube.com/watch?v=ByYi1JMD__Q" target="_blank" rel="noreferrer">Martha Argerich：第一號鋼琴協奏曲（延伸版本）↗</a></li><li><a href="https://www.youtube.com/watch?v=0MnaTce3uzI" target="_blank" rel="noreferrer">Yuja Wang：第四號鋼琴協奏曲（延伸版本）↗</a></li><li><a href="https://www.youtube.com/watch?v=fuPrcnpIRx8" target="_blank" rel="noreferrer">第五號交響曲（延伸版本）↗</a></li><li><a href="https://www.youtube.com/watch?v=VCMyFAOa5Fs" target="_blank" rel="noreferrer">第六號《田園》交響曲（延伸版本）↗</a></li><li><a href="https://www.youtube.com/watch?v=fWGCB81TFPQ" target="_blank" rel="noreferrer">第七號交響曲（延伸版本）↗</a></li><li><a href="https://www.abc.net.au/listen/programs/lunchtime-concert/mso-spring-gala-beethovens-ninth/104767134" target="_blank" rel="noreferrer">Jaime Martín／Melbourne Symphony Orchestra：第九號（官方錄音）↗</a></li><li><a href="https://www.youtube.com/watch?v=gT91esZK90I" target="_blank" rel="noreferrer">第九號交響曲（延伸版本）↗</a></li></ul></section>`);
 }
 
 const twoPianosEvent = document.querySelector('#event');
