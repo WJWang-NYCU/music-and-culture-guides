@@ -90,7 +90,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   if (maps[1] && !maps[1].querySelector('.map-hotspot')) {
     hideOldMapMarkers(maps[1], [[48, 302], [753, 38]]);
     addMapHotspots(maps[1], [
-      ['london', '倫敦', 298, 151], ['porto', '波多', 72, 296], ['bonn', '波昂', 491, 162, true], ['dortmund', '杜特蒙德', 478, 151, true], ['hamburg', '漢堡', 551, 122, true], ['berlin', '柏林', 636, 137, true], ['leipzig', '萊比錫', 610, 153], ['frankfurt', '法蘭克福', 490, 162, true], ['erlangen', '埃爾朗根', 517, 170, true], ['basel', '巴塞爾', 491, 207, true], ['zurich', '蘇黎世', 514, 211, true], ['vienna', '維也納', 709, 198], ['stockholm', '斯德哥爾摩', 716, 40]
+      ['london', '倫敦', 298, 151], ['porto', '波多', 95, 280], ['bonn', '波昂', 491, 162, true], ['dortmund', '杜特蒙德', 478, 151, true], ['hamburg', '漢堡', 551, 122, true], ['berlin', '柏林', 636, 137, true], ['leipzig', '萊比錫', 610, 153], ['frankfurt', '法蘭克福', 490, 162, true], ['erlangen', '埃爾朗根', 517, 170, true], ['basel', '巴塞爾', 491, 207, true], ['zurich', '蘇黎世', 514, 211, true], ['vienna', '維也納', 709, 198], ['stockholm', '斯德哥爾摩', 725, 80]
     ]);
   }
 
