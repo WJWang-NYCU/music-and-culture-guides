@@ -129,6 +129,9 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
     if (card && !card.nextElementSibling?.classList.contains('m3-kit-venue')) card.insertAdjacentHTML('afterend', `<figure class="m3-kit-venue"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><strong>${name}</strong><span>建築／場館照片；地圖開啟後可用右下角的街景人偶進入 Street View。</span><span class="m3-kit-venue-links"><a href="${source}" target="_blank" rel="noreferrer">英文活動／場館資訊 ↗</a><a href="${map}" target="_blank" rel="noreferrer">Google Maps・導航與街景 ↗</a></span></figcaption></figure>`);
   });
 
+  const leonoreCard = document.querySelector('#vienna .event-card:nth-of-type(2)');
+  if (leonoreCard && !leonoreCard.querySelector('.listen')) leonoreCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=BeULUEPqUiQ" target="_blank" rel="noreferrer">聆聽｜貝多芬《Leonore》（1805 年三幕原始版）完整演出・YouTube ↗</a></p>');
+
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
   const melbourneListening = document.querySelector('#melbourne .listen');
