@@ -82,12 +82,16 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
 
   const maps = document.querySelectorAll('.m3-map');
   const addMapHotspots = (map, places) => places.forEach(([id, label, x, y, kit]) => map.insertAdjacentHTML('beforeend', `<a class="map-hotspot${kit ? ' kit-hotspot' : ''}" href="#${id}" aria-label="前往${label}活動介紹"><title>${label}：前往活動介紹</title><circle cx="${x}" cy="${y}" r="10"/></a>`));
+  const hideOldMapMarkers = (map, positions) => positions.forEach(([x, y]) => map.insertAdjacentHTML('beforeend', `<circle class="map-marker-mask" cx="${x}" cy="${y}" r="15" aria-hidden="true"/>`));
   if (maps[0] && !maps[0].querySelector('.map-hotspot')) addMapHotspots(maps[0], [
     ['ny', '紐約', 296, 141], ['kit', '歐洲各站／Kit Armstrong', 530, 104, true], ['tokyo', '東京', 889, 159], ['taipei', '台北', 838, 194], ['sao', '聖保羅', 372, 356], ['sydney', '雪梨', 920, 391], ['melbourne', '墨爾本', 903, 405]
   ]);
-  if (maps[1] && !maps[1].querySelector('.map-hotspot')) addMapHotspots(maps[1], [
-    ['london', '倫敦', 293, 148], ['porto', '波多', 72, 296], ['bonn', '波昂', 470, 159, true], ['dortmund', '杜特蒙德', 478, 151, true], ['hamburg', '漢堡', 540, 120, true], ['berlin', '柏林', 624, 134, true], ['leipzig', '萊比錫', 599, 151], ['frankfurt', '法蘭克福', 509, 168, true], ['erlangen', '埃爾朗根', 565, 176, true], ['basel', '巴塞爾', 481, 205, true], ['zurich', '蘇黎世', 505, 208, true], ['vienna', '維也納', 697, 195], ['stockholm', '斯德哥爾摩', 716, 40]
-  ]);
+  if (maps[1] && !maps[1].querySelector('.map-hotspot')) {
+    hideOldMapMarkers(maps[1], [[48, 302], [753, 38]]);
+    addMapHotspots(maps[1], [
+      ['london', '倫敦', 298, 151], ['porto', '波多', 72, 296], ['bonn', '波昂', 491, 162, true], ['dortmund', '杜特蒙德', 478, 151, true], ['hamburg', '漢堡', 551, 122, true], ['berlin', '柏林', 636, 137, true], ['leipzig', '萊比錫', 610, 153], ['frankfurt', '法蘭克福', 490, 162, true], ['erlangen', '埃爾朗根', 517, 170, true], ['basel', '巴塞爾', 491, 207, true], ['zurich', '蘇黎世', 514, 211, true], ['vienna', '維也納', 709, 198], ['stockholm', '斯德哥爾摩', 716, 40]
+    ]);
+  }
 
   const venuePhotos = [
     ['vienna', 'Musikverein 金色大廳', 'https://wph-live.s3.amazonaws.com/media/filer_public_thumbnails/filer_public/ac/04/ac04b71f-ff79-4783-8c2d-37b3c92890b5/22.jpg__1615x900_q85_crop_subject_location-1300%2C1077_subsampling-2.jpg', 'https://b2b.wien.info/en/newsroom/beethoven-2027-in-vienna-1138276'],
