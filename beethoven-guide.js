@@ -19,6 +19,12 @@
         <li>${youtube('https://www.youtube.com/watch?v=bOBSoZp0TP4', '《大賦格》Op. 133')}</li>
       </ul>
     </aside>`);
+  q('#places h2')?.insertAdjacentHTML('afterend', `
+    <aside class="revolution-card">
+      <p class="eyebrow">地圖與街景</p>
+      <h3>Google 地圖怎麼進入街景？</h3>
+      <p>點選各地點的「Google 地圖定位／街景」後，在電腦版地圖<strong>右下角</strong>點黃色小人（Pegman），再點附近的藍線或藍點即可進入 Street View。手機版可點「圖層」後選「街景」。若沒有藍線或藍點，則可切換衛星圖查看周邊環境。</p>
+    </aside>`);
 
   const places = {
     '貝多芬故居': ['自波昂中央車站（Bonn Hbf）步行約 10 分鐘，或搭輕軌至 Bertha-von-Suttner-Platz 站。', 'https://www.google.com/maps/search/?api=1&query=50.736853%2C7.101250'],
@@ -30,6 +36,12 @@
     const name = card.querySelector('h3')?.textContent;
     const data = places[name];
     if (data) card.insertAdjacentHTML('beforeend', `<p class="transit"><strong>交通指南：</strong>${data[0]}</p><a class="map-link" href="${data[1]}" target="_blank" rel="noopener noreferrer">Google 地圖定位／街景 ↗</a>`);
+  });
+  q('.place-grid')?.querySelectorAll('.place-card').forEach(card => {
+    const title = card.querySelector('h3')?.textContent || '';
+    if (title === '貝多芬故居') card.querySelector('a')?.insertAdjacentHTML('beforeend', '（English）');
+    if (title === '巴登貝多芬之家') card.querySelector('a')?.insertAdjacentHTML('beforeend', '（English）');
+    if (title === '帕斯夸拉蒂宅' || title === '海利根施塔特博物館') card.querySelector('a')?.insertAdjacentHTML('afterend', '　<a href="https://www.wienmuseum.at/fileadmin/user_upload/Presse_Neu/Allgemein/Wien_Museum_Press_Kit/Locations_Wien_Museum_English_2019.pdf#page=4" target="_blank" rel="noopener noreferrer">官方英文導覽（PDF）↗</a>');
   });
   q('.place-grid')?.insertAdjacentHTML('beforeend', `
     <article class="place-card"><p class="eyebrow">維也納第 9 區</p><h3>維也納最後住處舊址</h3><p>Schwarzspanierhaus・Schwarzspanierstraße 15，1825–1827。貝多芬在此辭世；原建築已拆除，現址設紀念牌。</p><p class="transit"><strong>交通指南：</strong>搭電車 43、44 線至 Landesgerichtsstraße，或自 U2 Schottentor 站沿大學路步行約 6 分鐘。</p><a href="https://austria-forum.org/af/Wissenssammlungen/Musik_Kolleg/Beethoven/Sterbehaus" target="_blank" rel="noopener noreferrer">奧地利文化資料 ↗</a><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=48.216744%2C16.357458" target="_blank" rel="noopener noreferrer">Google 地圖定位／街景 ↗</a></article>
