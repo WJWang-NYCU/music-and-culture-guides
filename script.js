@@ -68,6 +68,10 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   hotspotStyle.rel = 'stylesheet';
   hotspotStyle.href = '../beethoven-2027-hotspots.css';
   document.head.append(hotspotStyle);
+  const venueStyle = document.createElement('link');
+  venueStyle.rel = 'stylesheet';
+  venueStyle.href = '../beethoven-2027-venues.css';
+  document.head.append(venueStyle);
 
   const m3Hero = document.querySelector('.m3-hero');
   if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-200-cover.png" alt="貝多芬逝世 200 週年特輯封面"></figure>');
@@ -80,6 +84,21 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   if (maps[1] && !maps[1].querySelector('.map-hotspot')) addMapHotspots(maps[1], [
     ['london', '倫敦', 298, 151], ['porto', '波多', 48, 302], ['bonn', '波昂', 491, 162, true], ['dortmund', '杜特蒙德', 478, 151, true], ['hamburg', '漢堡', 551, 122, true], ['berlin', '柏林', 636, 137, true], ['leipzig', '萊比錫', 610, 153], ['frankfurt', '法蘭克福', 490, 162, true], ['erlangen', '埃爾朗根', 517, 170, true], ['basel', '巴塞爾', 491, 207, true], ['zurich', '蘇黎世', 514, 211, true], ['vienna', '維也納', 709, 198], ['stockholm', '斯德哥爾摩', 753, 38]
   ]);
+
+  const venuePhotos = [
+    ['vienna', 'Musikverein 金色大廳', 'https://wph-live.s3.amazonaws.com/media/filer_public_thumbnails/filer_public/ac/04/ac04b71f-ff79-4783-8c2d-37b3c92890b5/22.jpg__1615x900_q85_crop_subject_location-1300%2C1077_subsampling-2.jpg', 'https://b2b.wien.info/en/newsroom/beethoven-2027-in-vienna-1138276'],
+    ['london', 'Barbican Hall', 'https://www.barbican.org.uk/sites/default/files/styles/large/public/images/2026-06/0422-CL-Website%20Banners-AW9.jpg.avif?itok=O4k5pjc9', 'https://www.barbican.org.uk/whats-on/series/beethoven-200-andris-nelsons-and-lang-lang'],
+    ['porto', 'Casa da Música', 'https://casadamusica.com/wp-content/uploads/2026/11/20240512-a-pastoral-de-beethoven-cartao-1.jpg', 'https://casadamusica.com/en/beethoven-2027-en/'],
+    ['stockholm', 'Konserthuset Stockholm・Beethoven Festival', 'https://www.konserthuset.se/globalassets/tonsattare/beethoven-ai-1400x832.jpg', 'https://www.konserthuset.se/en/programme/festivals--themes/beethoven-festival/'],
+    ['taipei', '國家音樂廳', 'https://image.ganref.jp/photos/members/prettypop/MDAwMDA2ODk0MA_MC42NTI1OTUwMCAxNzM5NjIyOTQ1_MTQ0Mjcz_3.jpg', 'https://www.npac-ntch.org/en'],
+    ['sydney', 'Sydney Opera House・Beethoven Festival', 'https://images.baskercdn.com/sydneysymphony/media/v/1784612907860/SimoneYoungConductsBeethoven4-5_Event-Header.jpg?w=1200&h=630&fit=cover&fx=50&fy=50', 'https://www.sydneysymphony.com/events/simone-young-conducts-beethoven-symphonies-4-and-5-2027'],
+    ['melbourne', 'Hamer Hall・Melbourne Symphony Orchestra', 'https://melbourne-symphony-orchestra.s3.amazonaws.com/production/Concert-pages/2027-events/_1200x630_crop_center-center_82_none/2027-opening-night-ode-to-joy-1200x800.jpg?mtime=1785827016', 'https://www.mso.com.au/performance/2027-opening-night-ode-to-joy']
+  ];
+  venuePhotos.forEach(([id, name, image, source]) => {
+    const city = document.querySelector(`#${id}`);
+    const card = city?.querySelector('.event-card');
+    if (card && !city.querySelector('.m3-venue-photo')) card.insertAdjacentHTML('afterend', `<figure class="m3-venue-photo"><a href="${source}" target="_blank" rel="noreferrer"><img src="${image}" alt="${name}" loading="lazy"></a><figcaption><a href="${source}" target="_blank" rel="noreferrer">${name}・主辦方／場館圖片與活動資訊 ↗</a></figcaption></figure>`);
+  });
 
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
