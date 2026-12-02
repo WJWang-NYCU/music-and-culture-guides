@@ -1,0 +1,1 @@
+.m3-map .map-hotspot circle{fill:#315d57;stroke:#fbf7ed;stroke-width:3;opacity:.88;transition:transform .15s,opacity .15s}.m3-map .map-hotspot.kit-hotspot circle{fill:#883a2d}.m3-map .map-hotspot:hover circle,.m3-map .map-hotspot:focus circle{opacity:1;stroke:#2b251e;stroke-width:4}.m3-map .map-hotspot:focus{outline:none}@media(max-width:760px){.m3-map .map-hotspot circle{r:12}}

@@ -64,9 +64,22 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   peopleStyle.rel = 'stylesheet';
   peopleStyle.href = '../beethoven-2027-people.css';
   document.head.append(peopleStyle);
+  const hotspotStyle = document.createElement('link');
+  hotspotStyle.rel = 'stylesheet';
+  hotspotStyle.href = '../beethoven-2027-hotspots.css';
+  document.head.append(hotspotStyle);
 
   const m3Hero = document.querySelector('.m3-hero');
   if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-200-cover.png" alt="貝多芬逝世 200 週年特輯封面"></figure>');
+
+  const maps = document.querySelectorAll('.m3-map');
+  const addMapHotspots = (map, places) => places.forEach(([id, label, x, y, kit]) => map.insertAdjacentHTML('beforeend', `<a class="map-hotspot${kit ? ' kit-hotspot' : ''}" href="#${id}" aria-label="前往${label}活動介紹"><title>${label}：前往活動介紹</title><circle cx="${x}" cy="${y}" r="10"/></a>`));
+  if (maps[0] && !maps[0].querySelector('.map-hotspot')) addMapHotspots(maps[0], [
+    ['ny', '紐約', 296, 141], ['kit', '歐洲各站／Kit Armstrong', 530, 104, true], ['tokyo', '東京', 889, 159], ['taipei', '台北', 838, 194], ['sao', '聖保羅', 372, 356], ['sydney', '雪梨', 920, 391], ['melbourne', '墨爾本', 903, 405]
+  ]);
+  if (maps[1] && !maps[1].querySelector('.map-hotspot')) addMapHotspots(maps[1], [
+    ['london', '倫敦', 298, 151], ['porto', '波多', 48, 302], ['bonn', '波昂', 491, 162, true], ['dortmund', '杜特蒙德', 478, 151, true], ['hamburg', '漢堡', 551, 122, true], ['berlin', '柏林', 636, 137, true], ['leipzig', '萊比錫', 610, 153], ['frankfurt', '法蘭克福', 490, 162, true], ['erlangen', '埃爾朗根', 517, 170, true], ['basel', '巴塞爾', 491, 207, true], ['zurich', '蘇黎世', 514, 211, true], ['vienna', '維也納', 709, 198], ['stockholm', '斯德哥爾摩', 753, 38]
+  ]);
 
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
