@@ -66,7 +66,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   document.head.append(peopleStyle);
 
   const m3Hero = document.querySelector('.m3-hero');
-  if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-cover.png" alt="貝多芬水彩畫像，手持羽筆"></figure>');
+  if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-200-cover.png" alt="貝多芬逝世 200 週年特輯封面"></figure>');
 
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
