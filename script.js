@@ -66,7 +66,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   document.head.append(peopleStyle);
   const hotspotStyle = document.createElement('link');
   hotspotStyle.rel = 'stylesheet';
-  hotspotStyle.href = '../beethoven-2027-hotspots.css';
+  hotspotStyle.href = '../beethoven-2027-hotspots.css?v=20261202m';
   document.head.append(hotspotStyle);
   const venueStyle = document.createElement('link');
   venueStyle.rel = 'stylesheet';
