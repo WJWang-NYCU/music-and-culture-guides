@@ -139,6 +139,14 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   if (leipzigCard && !leipzigCard.querySelector('.listen')) leipzigCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=ChcrZX2rZ1M" target="_blank" rel="noreferrer">聆聽｜《艾格蒙特》序曲 Op. 84・Kurt Masur／Gewandhausorchester Leipzig ↗</a>　<a href="https://www.youtube.com/watch?v=RegMZfOv4OU" target="_blank" rel="noreferrer">聆聽｜第五號交響曲 Op. 67・Herbert Blomstedt／Gewandhausorchester Leipzig ↗</a></p>');
   const londonCard = document.querySelector('#london .event-card');
   if (londonCard && !londonCard.querySelector('.listen')) londonCard.insertAdjacentHTML('beforeend', '<p class="listen"><a href="https://www.youtube.com/watch?v=V3J_a--He3E" target="_blank" rel="noreferrer">聆聽｜郎朗：第四號鋼琴協奏曲 Op. 58・YouTube 完整演出 ↗</a></p>');
+  const bonnListening = [
+    [kitCards[2], '聆聽｜第五號《皇帝》鋼琴協奏曲・Boris Giltburg ↗', 'https://www.youtube.com/watch?v=836fTBp5Qtg'],
+    [kitCards[3], '聆聽｜《合唱幻想曲》Op. 80・完整演出 ↗', 'https://www.youtube.com/watch?v=2YGnBZl6_rE', '聆聽｜第九號交響曲・完整演出 ↗', 'https://www.youtube.com/watch?v=gT91esZK90I'],
+    [kitCards[4], '聆聽｜小提琴協奏曲鋼琴版 Op. 61a・Artur Balsam 完整演出 ↗', 'https://www.youtube.com/watch?v=373TmSQQfDU']
+  ];
+  bonnListening.forEach(([card, label, href, label2, href2]) => {
+    if (card && !card.querySelector('.listen')) card.insertAdjacentHTML('beforeend', `<p class="listen"><a href="${href}" target="_blank" rel="noreferrer">${label}</a>${href2 ? `　<a href="${href2}" target="_blank" rel="noreferrer">${label2}</a>` : ''}</p>`);
+  });
 
   const taipeiListening = document.querySelector('#taipei .listen');
   if (taipeiListening) taipeiListening.innerHTML = '<a href="https://www.youtube.com/watch?v=e7D4qcO3slk" target="_blank" rel="noreferrer">聆聽｜Boris Giltburg：第四號鋼琴協奏曲（演出鋼琴家）↗</a>';
