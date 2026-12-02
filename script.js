@@ -78,7 +78,7 @@ if (location.pathname.endsWith('/articles/beethoven-m3-2027.html')) {
   document.head.append(kitVenueStyle);
 
   const m3Hero = document.querySelector('.m3-hero');
-  if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-200-cover.png" alt="貝多芬逝世 200 週年特輯封面"></figure>');
+  if (m3Hero && !m3Hero.querySelector('.m3-cover')) m3Hero.insertAdjacentHTML('beforeend', '<figure class="m3-cover"><img src="../assets/beethoven-m3-portrait.png" alt="貝多芬水彩畫像"></figure>');
 
   const maps = document.querySelectorAll('.m3-map');
   const addMapHotspots = (map, places) => places.forEach(([id, label, x, y, kit]) => map.insertAdjacentHTML('beforeend', `<a class="map-hotspot${kit ? ' kit-hotspot' : ''}" href="#${id}" aria-label="前往${label}活動介紹"><title>${label}：前往活動介紹</title><circle cx="${x}" cy="${y}" r="10"/></a>`));
