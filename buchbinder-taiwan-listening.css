@@ -1,0 +1,66 @@
+.taiwan-listening {
+  border-top: 1px solid var(--line);
+  padding-top: 52px;
+}
+
+.taiwan-listening > p:not(.eyebrow) {
+  max-width: 720px;
+  color: var(--muted);
+}
+
+.taiwan-listening-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  margin-top: 28px;
+}
+
+.taiwan-listening-grid article {
+  padding: 25px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.taiwan-listening-grid h3 {
+  margin: 10px 0 13px !important;
+  font-size: 23px !important;
+}
+
+.taiwan-listening-grid p {
+  margin: 0 0 17px !important;
+  font-size: 15px !important;
+}
+
+.taiwan-year {
+  font: 600 12px "DM Sans", sans-serif !important;
+  letter-spacing: .08em;
+  color: var(--clay);
+}
+
+.taiwan-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  margin-bottom: 0 !important;
+  font-family: "DM Sans", "Noto Serif TC", sans-serif !important;
+  font-size: 13px !important;
+}
+
+.taiwan-links a {
+  color: #39706e !important;
+}
+
+@media (max-width: 760px) {
+  .taiwan-listening {
+    padding-top: 42px;
+  }
+
+  .taiwan-listening-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .taiwan-listening-grid article {
+    padding: 21px;
+  }
+}
