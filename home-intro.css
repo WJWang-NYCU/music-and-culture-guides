@@ -1,0 +1,25 @@
+/* Homepage-only adjustments: a compact, editorial opening. */
+.hero {
+  padding: 48px 34px 50px;
+  gap: 48px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 4.15vw, 56px);
+  line-height: 1.22;
+}
+
+.hero-copy {
+  margin: 21px 0 25px;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 34px 20px 40px;
+    gap: 28px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+}
