@@ -92,3 +92,44 @@
     gap: 0.5rem;
   }
 }
+
+.jazz-origins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
+.jazz-origins figure {
+  margin: 0;
+}
+
+.jazz-origins figure > a {
+  display: block;
+  border: 0;
+  margin-bottom: 0.75rem;
+}
+
+.jazz-origins img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.42;
+  object-fit: contain;
+  background: var(--cream);
+}
+
+.jazz-origins figcaption strong,
+.jazz-origins figcaption small {
+  display: block;
+}
+
+.jazz-origins figcaption small {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+@media (max-width: 540px) {
+  .jazz-origins {
+    grid-template-columns: 1fr;
+  }
+}
