@@ -125,3 +125,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+.jazz-guide .jazz-cover {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.jazz-guide .jazz-cover img {
+  height: auto;
+}
