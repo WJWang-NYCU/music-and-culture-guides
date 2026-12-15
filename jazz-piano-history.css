@@ -214,3 +214,12 @@
     margin-left: 0;
   }
 }
+
+.jazz-boogie .jazz-artwork {
+  max-width: 620px;
+  margin: 1.5rem auto;
+}
+
+.jazz-artwork figcaption {
+  margin-top: 0.65rem;
+}
