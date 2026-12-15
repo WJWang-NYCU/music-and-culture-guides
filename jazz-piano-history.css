@@ -1,0 +1,94 @@
+.jazz-guide .article-content section + section {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.jazz-guide .article-content aside,
+.jazz-guide details {
+  background: var(--cream);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+
+.jazz-guide aside label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+.jazz-guide select {
+  max-width: 100%;
+  padding: 0.35rem;
+  font: inherit;
+}
+
+.jazz-guide time,
+.jazz-pianist small {
+  display: block;
+  color: var(--muted);
+}
+
+.jazz-pianist {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.jazz-guide .jazz-pianist h3 {
+  margin: 0 0 0.25rem;
+}
+
+.jazz-pianist small + p {
+  margin-top: 0.75rem;
+}
+
+.jazz-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.jazz-guide .yt {
+  display: inline-block;
+  margin: 0 0.75rem 0.6rem 0;
+  overflow-wrap: anywhere;
+}
+
+.jazz-guide details .yt {
+  display: table;
+  margin-top: 0.75rem;
+}
+
+.jazz-guide #dvd > a:first-child {
+  float: right;
+  width: min(38%, 11rem);
+  border: 0;
+  margin: 0 0 1rem 1.25rem;
+}
+
+.jazz-guide #dvd img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .jazz-guide .article-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    margin: 0 0 2rem;
+    position: static;
+  }
+
+  .jazz-guide .article-nav a,
+  .jazz-guide .article-nav p {
+    margin: 0;
+  }
+
+  .jazz-pianist {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
