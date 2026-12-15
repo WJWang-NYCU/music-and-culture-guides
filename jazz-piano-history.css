@@ -170,3 +170,15 @@
 .jazz-guide .jazz-score-recording p {
   margin-bottom: 0;
 }
+
+.jazz-guide .jazz-boogie {
+  margin-bottom: 2rem;
+}
+
+.jazz-boogie .article-image {
+  margin: 1rem 0 1.5rem;
+}
+
+.jazz-boogie .article-image img {
+  height: auto;
+}
