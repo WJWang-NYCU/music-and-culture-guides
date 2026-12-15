@@ -160,3 +160,13 @@
   display: block;
   max-width: 100%;
 }
+
+.jazz-score-recording {
+  border-left: 3px solid var(--clay);
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+}
+
+.jazz-guide .jazz-score-recording p {
+  margin-bottom: 0;
+}
