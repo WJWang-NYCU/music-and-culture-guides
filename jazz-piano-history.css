@@ -60,18 +60,6 @@
   margin-top: 0.75rem;
 }
 
-.jazz-guide #dvd > a:first-child {
-  float: right;
-  width: min(38%, 11rem);
-  border: 0;
-  margin: 0 0 1rem 1.25rem;
-}
-
-.jazz-guide #dvd img {
-  width: 100%;
-  height: auto;
-}
-
 @media (max-width: 760px) {
   .jazz-guide .article-nav {
     display: flex;
@@ -93,24 +81,24 @@
   }
 }
 
-.jazz-origins {
+.jazz-figures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin: 0 0 1.5rem;
 }
 
-.jazz-origins figure {
+.jazz-figures figure {
   margin: 0;
 }
 
-.jazz-origins figure > a {
+.jazz-figures figure > a {
   display: block;
   border: 0;
   margin-bottom: 0.75rem;
 }
 
-.jazz-origins img {
+.jazz-figures img {
   width: 100%;
   height: auto;
   aspect-ratio: 1.42;
@@ -118,18 +106,22 @@
   background: var(--cream);
 }
 
-.jazz-origins figcaption strong,
-.jazz-origins figcaption small {
+.jazz-intro-figures img {
+  aspect-ratio: 1;
+}
+
+.jazz-figures figcaption strong,
+.jazz-figures figcaption small {
   display: block;
 }
 
-.jazz-origins figcaption small {
+.jazz-figures figcaption small {
   margin-top: 0.4rem;
   color: var(--muted);
 }
 
 @media (max-width: 540px) {
-  .jazz-origins {
+  .jazz-figures {
     grid-template-columns: 1fr;
   }
 }
