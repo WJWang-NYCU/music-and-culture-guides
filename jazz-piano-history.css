@@ -134,3 +134,29 @@
 .jazz-guide .jazz-cover img {
   height: auto;
 }
+
+.jazz-score {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+
+.jazz-guide .jazz-score h3 {
+  margin-top: 0;
+}
+
+.jazz-score img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.jazz-score-audio {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.jazz-score-audio audio {
+  display: block;
+  max-width: 100%;
+}
