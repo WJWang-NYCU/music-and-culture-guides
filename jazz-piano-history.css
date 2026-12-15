@@ -223,3 +223,18 @@
 .jazz-artwork figcaption {
   margin-top: 0.65rem;
 }
+
+.jazz-chronology-feature {
+  min-width: 0;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.jazz-chronology-feature .article-image {
+  margin: 1.5rem 0;
+}
+
+.jazz-chronology-feature .article-image img {
+  height: auto;
+}
